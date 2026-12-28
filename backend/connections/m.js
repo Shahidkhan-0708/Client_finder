@@ -1,12 +1,19 @@
-const mongoose=require("mongoose");
-async function connectMongoose(url){
-    try{
-    await mongoose.connect(url);
+const mongoose = require("mongoose");
+
+async function connectMongoose(url) {
+  if (!url) {
+    console.warn("MONGO_URI is not set; continuing without database (search logging disabled)");
+    return false;
+  }
+  try {
+    await mongoose.connect(url, { serverSelectionTimeoutMS: 5000 });
     console.log("MongoDB connected");
-    }
-  catch(err) {
+    return true;
+  } catch (err) {
+    // Do not exit: search/analyze do not need the database to serve requests.
     console.error("MongoDB connection failed:", err.message);
-    process.exit(1);
+    return false;
   }
 }
-module.exports={connectMongoose}
+
+module.exports = { connectMongoose };

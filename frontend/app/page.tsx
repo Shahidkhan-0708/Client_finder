@@ -8,7 +8,11 @@ import { StatsBar } from "@/components/stats-bar";
 import { EmptyState } from "@/components/empty-state";
 import { AlertCircle } from "lucide-react";
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL;
+// Set NEXT_PUBLIC_API_URL to the deployed backend API base, e.g.
+// https://your-backend.example.com/api — falls back to local dev backend.
+const API_BASE = (
+  process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api"
+).replace(/\/+$/, "");
 
 export default function Dashboard() {
   const [activeTab, setActiveTab] = useState("search");
@@ -64,7 +68,7 @@ export default function Dashboard() {
       setError(
         err instanceof Error
           ? err.message
-          : "Failed to search. Make sure your backend is running at localhost:5000"
+          : "Failed to search. Please try again in a moment."
       );
       setBusinesses([]);
     } finally {
