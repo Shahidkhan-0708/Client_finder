@@ -24,6 +24,14 @@ function validate(schema, source = "body") {
       if (rules.minLength && String(value).trim().length < rules.minLength) {
         errors.push(`${field} must be at least ${rules.minLength} characters`);
       }
+
+      if (rules.maxLength && String(value).trim().length > rules.maxLength) {
+        errors.push(`${field} must be at most ${rules.maxLength} characters`);
+      }
+
+      if (rules.pattern && !rules.pattern.test(String(value).trim())) {
+        errors.push(`${field} has an invalid format`);
+      }
     }
 
     if (errors.length > 0) {

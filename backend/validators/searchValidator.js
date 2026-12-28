@@ -3,11 +3,14 @@ const searchValidator = {
     required: true,
     type: "string",
     minLength: 2,
+    maxLength: 80,
   },
   type: {
     required: true,
     type: "string",
     minLength: 2,
+    maxLength: 30,
+    pattern: /^[A-Za-z_ ]+$/,
   },
 };
 
